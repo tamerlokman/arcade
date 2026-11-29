@@ -528,5 +528,24 @@ return()=>{cancelAnimationFrame(raf);root.removeEventListener('click',onAction);
 }
 mountGame(document.getElementById('game'));
 </script>
-<script>if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script><script>(function(){try{var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);if(!ios||navigator.standalone||matchMedia("(display-mode: standalone)").matches)return;if(localStorage.getItem("arcade-ios-hint-v1"))return;setTimeout(function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:99999;background:#fff8e1;color:#222;border:2px solid #222;border-radius:14px;padding:10px 14px;font:600 14px/1.6 system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)";d.innerHTML='<div dir="rtl">\ud83d\udcf2 عايز اللعبة على شاشتك الرئيسية؟ اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»</div><div dir="ltr" style="font-weight:500;font-size:13px">Tap Share, then \u201cAdd to Home Screen\u201d \u2022 tap here to close</div>';function c(){try{localStorage.setItem("arcade-ios-hint-v1","1")}catch(e){}if(d.parentNode)d.parentNode.removeChild(d)}d.onclick=c;document.body.appendChild(d);setTimeout(c,10000)},3500)}catch(e){}})();</script></body>
+<script>if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script><script>(function(){try{var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);if(!ios||navigator.standalone||matchMedia("(display-mode: standalone)").matches)return;if(localStorage.getItem("arcade-ios-hint-v1"))return;setTimeout(function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:99999;background:#fff8e1;color:#222;border:2px solid #222;border-radius:14px;padding:10px 14px;font:600 14px/1.6 system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)";d.innerHTML='<div dir="rtl">\ud83d\udcf2 عايز اللعبة على شاشتك الرئيسية؟ اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»</div><div dir="ltr" style="font-weight:500;font-size:13px">Tap Share, then \u201cAdd to Home Screen\u201d \u2022 tap here to close</div>';function c(){try{localStorage.setItem("arcade-ios-hint-v1","1")}catch(e){}if(d.parentNode)d.parentNode.removeChild(d)}d.onclick=c;document.body.appendChild(d);setTimeout(c,10000)},3500)}catch(e){}})();</script><script id="arcade-back">(function(){
+var Q=".mc-panel,.td-panel,.shop-panel,.nuqta-panel,.mk-screen";
+function isStart(p){if(p.classList.contains("mk-screen"))return !!p.querySelector("#go");
+return [].some.call(p.querySelectorAll("button"),function(b){return /إزاي تلعب|how to play/i.test(b.textContent)})}
+function sync(){var on=navigator.onLine!==false;
+var panels=[].filter.call(document.querySelectorAll(Q),isStart);
+var h=document.querySelector(".nuqta-hud");if(h){var v=panels.length?"hidden":"";if(h.style.visibility!==v)h.style.visibility=v}
+var head=document.querySelector(".kit-header");
+var want=on?panels.map(function(p){return{p:p,host:head||p}}):[];
+[].forEach.call(document.querySelectorAll(".arcade-back"),function(a){if(!want.some(function(x){return x.host===a.parentElement}))a.remove()});
+want.forEach(function(x){var p=x.p,host=x.host,top=host===head,a=host.querySelector(":scope > .arcade-back");
+var ar=/[\u0621-\u064A]/.test([].map.call(p.querySelectorAll("button"),function(b){return b.textContent}).join(""));
+var t=ar?"🕹️ كل الألعاب":"🕹️ All games";
+if(!a){a=document.createElement("a");a.className="arcade-back";a.href="../";
+a.style.cssText="display:block;flex:none;width:-webkit-fit-content;width:fit-content;margin:"+(top?"0 auto 10px":"10px auto 2px")+";padding:6px 20px;min-height:40px;height:auto;line-height:26px;box-sizing:border-box;border:2px solid currentColor;border-radius:999px;color:#fff;font:700 15px system-ui,-apple-system,Tahoma,sans-serif;text-decoration:none;position:relative;z-index:5;pointer-events:auto";
+["pointerdown","pointerup","touchstart","touchend","click"].forEach(function(e){a.addEventListener(e,function(v){v.stopPropagation()})});
+if(top)host.insertBefore(a,host.firstChild);else host.appendChild(a)}else if(!top&&a!==host.lastElementChild)host.appendChild(a);
+if(a.textContent!==t){a.textContent=t;a.dir=ar?"rtl":"ltr"}})}
+var w=0;new MutationObserver(function(){if(!w){w=1;requestAnimationFrame(function(){w=0;sync()})}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class"]});
+addEventListener("online",sync);addEventListener("offline",sync);sync()})();</script></body>
 </html>
