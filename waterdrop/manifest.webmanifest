@@ -1,0 +1,33 @@
+{
+ "name": "نُقطة: قطرة الميه | WATERDROP",
+ "short_name": "WATERDROP",
+ "description": "كائن وحيد الخلية بياكل ويكبر تحت المجهر: 12 مرحلة ووضع لانهائي.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "background_color": "#04121a",
+ "theme_color": "#04121a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
