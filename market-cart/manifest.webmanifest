@@ -1,0 +1,33 @@
+{
+ "name": "سلة وكارت | Basket & Cart",
+ "short_name": "Market Cart",
+ "description": "سوق سريع وبضايع كتير. لمّ الحاجات في السلة، وفيه وضع مفردات إنجليزي.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "background_color": "#0f2528",
+ "theme_color": "#0f2528",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
